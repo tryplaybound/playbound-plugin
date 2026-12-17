@@ -1,0 +1,25 @@
+{
+  "name": "playbound",
+  "displayName": "Playbound",
+  "version": "0.1.0",
+  "description": "The referee for outbound: what each Play produced, checks before a run, Play reviews, client reports and account prep, through the hosted Playbound connector.",
+  "author": {
+    "name": "Playbound",
+    "url": "https://www.tryplaybound.com"
+  },
+  "homepage": "https://www.tryplaybound.com",
+  "repository": "https://github.com/tryplaybound/playbound-plugin",
+  "license": "MIT",
+  "keywords": [
+    "outbound",
+    "attribution",
+    "deepline",
+    "clay",
+    "cargo",
+    "gtm"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://www.tryplaybound.com/docs/claude",
+  "privacyPolicyUrl": "https://www.tryplaybound.com/privacy",
+  "termsOfServiceUrl": "https://www.tryplaybound.com/terms"
+}

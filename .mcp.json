@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "playbound": {
+      "type": "http",
+      "url": "https://www.tryplaybound.com/mcp"
+    }
+  }
+}

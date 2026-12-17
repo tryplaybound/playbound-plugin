@@ -1,0 +1,15 @@
+{
+  "name": "playbound",
+  "description": "Playbound's Claude plugin: skills plus the hosted Playbound connector.",
+  "owner": {
+    "name": "Playbound",
+    "url": "https://www.tryplaybound.com"
+  },
+  "plugins": [
+    {
+      "name": "playbound",
+      "source": "./",
+      "description": "Skills for outbound Plays plus the hosted Playbound connector, read-only unless you allow changes when you sign in."
+    }
+  ]
+}
