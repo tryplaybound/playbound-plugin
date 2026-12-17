@@ -1,13 +1,15 @@
 # Playbound plugin for Claude
 
+Playbound is the referee for your outbound: it checks a Play before it runs, keeps score to closed revenue, and says what to scale, what to bench and why. It never sends anything.
+
 One install gives Claude the Playbound connector and five skills that say when and how to use it.
 
 | Skill | Use it when |
 | --- | --- |
-| `playbound` | Anything about outbound Plays and what they produced. Starts with "what should I do next?" and points to the others. |
+| `playbound` | What Playbound is and can do (a short answer, your workspace, then starting questions for your role), anything about outbound Plays and what they produced, and "what should I do next?". Points to the others. |
 | `pre-send` | Before a Play runs: check the list, the messages, the spend and overlap. Checks only until the person says go. |
 | `film-review` | After runs: is the Play working, why is it behind, bench it, scale it or change it. |
-| `report` | A client report, a weekly or monthly summary, or what Playbound's calls led to. |
+| `report` | A report for a client or your business, a weekly or monthly summary, or what Playbound's calls led to. |
 | `account-prep` | Before writing to or calling one company, and saving what people there said. |
 
 The connector is the hosted Playbound MCP server at `https://www.tryplaybound.com/mcp`. The plugin holds no key and no secret: the first time Claude uses it, you sign in to Playbound in your browser.

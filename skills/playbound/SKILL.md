@@ -1,15 +1,35 @@
 ---
 name: playbound
-description: Use when the user asks what their outbound Plays (Deepline, Clay or Cargo workflows) produced, which Play drove replies, meetings, pipeline or revenue, cost per meeting or ROI, what to do next for a client, or anything else about their Playbound workspace. Start here; it says which focused skill to use for checking a list or message, reviewing a Play, a client report, or preparing for one account.
+description: Use when the user asks what Playbound is or what it can do, what their outbound Plays (Deepline, Clay or Cargo workflows) produced, which Play drove replies, meetings, pipeline or revenue, cost per meeting or ROI, what to do next, or anything else about their Playbound workspace. Start here; it says which focused skill to use for checking a list or message, reviewing a Play, a client report, or preparing for one account.
 ---
 
 # Playbound
 
-Playbound is the referee for outbound. It scores what each Play produced for each client (contacts reached, replies, meetings, pipeline, closed-won revenue, cost, cost per meeting and ROI) by joining Play runs with sequencer and CRM outcomes through an attribution stamp on every contact. Playbound never sends anything and never runs a Play: Deepline, Clay and Cargo do.
+Playbound is the referee for your outbound: it checks a Play before it runs, keeps score to closed revenue, and says what to scale, what to bench and why. It never sends anything.
+
+It scores each Play (replies, meetings, pipeline, closed-won revenue, cost per meeting, ROI) by joining Play runs with sequencer and CRM outcomes through a stamp on every contact. Deepline, Clay and Cargo build and run the Plays; Playbound never runs one.
+
+## When someone asks what Playbound is or can do
+
+Keep it short and decision first. Three parts, in this order:
+
+1. **Four or five lines.** Open with the referee sentence above, word for word. Then two or three lines on what that means for them: check a list or message before a run, see which Play earned meetings and revenue, get the next call (scale it, bench it, change it). No tool names.
+2. **Their workspace.** Call `get_workspace`, then say in a line or two which workspace they're signed in to and what's in it (how many clients, which ones, sample data if `demo` or `sample: true`).
+3. **One question.** Ask their role. Then offer the three or four starting questions for that role from `references/prompts-by-role.md`, in the workspace's words.
+
+`teamRole` from `get_workspace` (owner, admin, member, viewer) says what the person may change, not their job, so still ask the role. For a viewer, offer only questions that read.
+
+List every capability only when they ask for everything ("show me everything", "what are all the tools"). Then group them by the loop below, not tool by tool.
+
+## How to talk about the workspace
+
+- Say "agency" only when `get_workspace` says `agency: true`, or the person says they are one. Otherwise say "your team" or "your business".
+- **Exactly one client:** call it "your business" in conversation, never "client" or "your client". The tools still take its `clientId`; only the words change.
+- `callIt` in `get_workspace` says which of these fits.
 
 ## Start here
 
-1. **`get_next_call`** answers "what should I do next?": the one thing most worth doing now, which client it is for, and what else is waiting.
+1. **`get_next_call`** answers "what should I do next?": the one thing most worth doing now, where, and what else is waiting.
 2. Need a client id? `list_clients`.
 3. Before building or changing a Play for a client, read `get_client_brief`.
 

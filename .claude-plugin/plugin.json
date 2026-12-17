@@ -1,8 +1,8 @@
 {
   "name": "playbound",
   "displayName": "Playbound",
-  "version": "0.1.0",
-  "description": "The referee for outbound: what each Play produced, checks before a run, Play reviews, client reports and account prep, through the hosted Playbound connector.",
+  "version": "0.2.0",
+  "description": "The referee for your outbound: checks a Play before it runs, keeps score to closed revenue, and says what to scale, what to bench and why. It never sends anything. Skills plus the hosted Playbound connector.",
   "author": {
     "name": "Playbound",
     "url": "https://www.tryplaybound.com"
