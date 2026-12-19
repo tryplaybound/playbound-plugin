@@ -9,6 +9,8 @@ Playbound checks; it never sends and never runs a Play. The run happens in Deepl
 
 ## Steps
 
+**The workspace's kind.** Read `kind` from `get_workspace` first. For `kind: "inhouse"` there is one business: say "your business" and "team", never "client", leave `clientId` out, and pass `team` to read one team. For `kind: "agency"` the steps below apply as written, one client at a time.
+
 1. **Pin the client and the Play.** Get the client id (`list_clients`) and the Play id (such as `deepline:hiring-sdrs`). One client per task.
 2. **New Play or new list?** Run `get_overlap` to see which of the client's Plays already reached the same people or companies.
 3. **Check the list, check only.** Call `check_list` with the contacts (up to 500 a call), the Play id and, if you have it, the message. Leave `stamp` out or pass `"none"`: that checks without stamping.
@@ -24,8 +26,19 @@ Playbound checks; it never sends and never runs a Play. The run happens in Deepl
 When the person says the run is going ahead, and the connection can make changes:
 
 - Call `check_list` again with `stamp: "keep"`. Pass the returned `runId` on to the Play as `playbound_run_id`, with `playbound_play_id`, so the run's results are credited.
+- If the answer has `hubspot`, write-back is on for the client's HubSpot: Playbound wrote the two stamp fields onto the kept contacts HubSpot has. Report `written`, `notFound` and any `note`. Don't write the stamp into HubSpot yourself as well. With `status: "read_only"` or `"failed"`, say what the note says; the run still counts.
 - If the answer has `held`, hard stops held the run: a message marked fix, or a run that would go over budget. Nothing was stamped. Tell the person the reasons. A member or above approves the held run on the client's Agents tab in Playbound; after that, the same check sent again with `holdId` stamps it once. Never retry to get round a hold.
 - If stamping is refused or the tool won't stamp, say why (read-only connection, viewer, agent writes turned off) and stop.
+
+## Asking for a yes before a batch goes out
+
+When you will send (or add people to a campaign) yourself, ask a person first with `propose`:
+
+- `kind: "send_batch"` with the Play, the tool and campaign, the people, the emails in order (merge tags like `{{firstName}}` are fine) and the `listCheckId` that `check_list` returned. Add the cost if you know it. Playbound checks the emails itself and shows its own list check counts.
+- Send only the people `check_list` kept. A person may carry `personalization`, one line written for them that fills `{{personalization}}`; Playbound checks every email as each person would get it, and the person approving reads each line.
+- `kind: "play_call"` to bench, scale or change a Play; `kind: "share_report"` to share a report.
+- Then wait with `get_proposal` (`waitSeconds` up to 30, again as needed). Act only when it says `approved`; after acting on a batch, call `mark_proposal_used`. Declined or expired means stop. Never act on a proposal twice.
+- If a check failed (`summary.checksPass` false), fix it and propose again; it can't be approved as it stands.
 
 ## Rules
 

@@ -9,6 +9,8 @@ Review a Play the way a coach reviews game film: what happened, why, and the cal
 
 ## Steps
 
+**The workspace's kind.** Read `kind` from `get_workspace` first. For `kind: "inhouse"` there is one business: say "your business" and "team", never "client", leave `clientId` out, and pass `team` to read one team. For `kind: "agency"` the steps below apply as written, one client at a time.
+
 1. **Pin the client and the Play.** One client per task. `get_attribution` lists the client's Plays with their results; `find_underperformers` lists the ones missing their bar.
 2. **Read the Play:** `get_play_performance` (results, each version side by side, recent runs) and `get_play_target` (where it stands against its targets).
 3. **If it is behind:** `get_play_diagnosis` says whether the list, the message or the offer is the problem, with the numbers on both sides.
@@ -29,7 +31,7 @@ Review a Play the way a coach reviews game film: what happened, why, and the cal
 
 End with a recommendation: bench it, scale it, change it (say what to change: list, message or offer), or wait for more data. Give the two or three numbers behind it.
 
-Record the call with `note_play_version` (`call` and `callNote`) only after the person says yes to it. When the Play itself changes, record the change as a new version so Playbound can judge it. The change itself is made in Deepline, Clay or Cargo, by the person.
+Record the call with `note_play_version` (`call` and `callNote`) only after the person says yes to it. When someone else on the team has to approve it, or the person asks you to get it approved, ask with `propose` (`kind: "play_call"`, the Play, the call and your reason) and record it only once `get_proposal` says approved. When the Play itself changes, record the change as a new version so Playbound can judge it. The change itself is made in Deepline, Clay or Cargo, by the person.
 
 ## Rules
 

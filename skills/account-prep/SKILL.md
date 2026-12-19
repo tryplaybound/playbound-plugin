@@ -9,6 +9,8 @@ Before anyone writes to or calls a company, know what already happened there and
 
 ## Steps
 
+**The workspace's kind.** Read `kind` from `get_workspace` first. For `kind: "inhouse"` there is one business: say "your business" and "team", never "client", leave `clientId` out, and pass `team` to read one team. For `kind: "agency"` the steps below apply as written, one client at a time.
+
 1. **Pin the client and the company domain** (such as `acme.example`). One client per task.
 2. **History:** `get_account_journey` shows every touch, reply, meeting and deal, oldest first, with the Play credited for each.
 3. **What they said:** `get_account_notes` with the domain. Lead with each topic's lead view, but read the others too: they are kept because they may disagree. Note who said each point and when.

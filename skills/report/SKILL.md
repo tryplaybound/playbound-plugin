@@ -5,9 +5,11 @@ description: Use when the user wants a client results report, a weekly or monthl
 
 # Report: what the Plays produced
 
-A report is what the client sees, so it has to be exactly right and say how it was scored.
+A report is what the client sees (or, in-house, what leadership sees), so it has to be exactly right and say how it was scored.
 
 ## Steps
+
+**The workspace's kind.** Read `kind` from `get_workspace` first. For `kind: "inhouse"` there is one business: say "your business" and "team", never "client", leave `clientId` out, and pass `team` to read one team. For `kind: "agency"` the steps below apply as written, one client at a time.
 
 1. **Pin the client and the period.** One client per task. Default to the last full month when the user names none, and say so.
 2. **Results:** `get_attribution` for the period: replies, meetings, pipeline, closed-won revenue, cost, cost per meeting and ROI by Play.

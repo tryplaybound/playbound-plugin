@@ -1,6 +1,6 @@
 # Starting questions by role
 
-After the short answer to "what is Playbound?", ask the person's role and offer three or four of the questions under it. Put them in the workspace's words: "your business" when there is one client, a client's name when there are several, and "my clients" only when `get_workspace` says `agency: true`. Each question names the tools that answer it, for you, not for them.
+After the short answer to "what is Playbound?", ask the person's role and offer three or four of the questions under it. Put them in the workspace's words, read from `kind` in `get_workspace`: "your business" and a team's name for `kind: "inhouse"`, and a client's name or "my clients" only for `kind: "agency"`. Each question names the tools that answer it, for you, not for them.
 
 If their role isn't here, pick the nearest one. If they'd rather not say, offer the first question under each of the first three roles.
 
@@ -10,6 +10,7 @@ If their role isn't here, pick the nearest one. If they'd rather not say, offer 
 - Which Plays turned into closed-won revenue, not just replies? (`get_attribution`)
 - What did each meeting cost, by Play, against our target? (`get_attribution`, `get_play_target`)
 - Which calls we made paid off, and which didn't? (`get_what_changed`)
+- What were Playbound's calls worth this quarter against what we pay for it? (`get_playbound_return`)
 
 ## RevOps or GTM operations
 
@@ -44,7 +45,7 @@ If their role isn't here, pick the nearest one. If they'd rather not say, offer 
 - Which signals and segments book meetings, so we can aim content there? (`get_signals`, `get_observed_icp`)
 - Which accounts are warming up on the website? (`get_visitors`)
 
-## Agency owner or account lead (only when `get_workspace` says `agency: true`)
+## Agency owner or account lead (only when `get_workspace` says `kind: "agency"`)
 
 - Which of my clients' Plays are spending without earning? (`list_clients`, `find_underperformers`)
 - Is anything broken across my clients right now? (`get_alerts`)

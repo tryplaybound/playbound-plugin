@@ -14,7 +14,7 @@ It scores each Play (replies, meetings, pipeline, closed-won revenue, cost per m
 Keep it short and decision first. Three parts, in this order:
 
 1. **Four or five lines.** Open with the referee sentence above, word for word. Then two or three lines on what that means for them: check a list or message before a run, see which Play earned meetings and revenue, get the next call (scale it, bench it, change it). No tool names.
-2. **Their workspace.** Call `get_workspace`, then say in a line or two which workspace they're signed in to and what's in it (how many clients, which ones, sample data if `demo` or `sample: true`).
+2. **Their workspace.** Call `get_workspace`, then say in a line or two which workspace they're signed in to and what's in it (for `kind: "agency"`, how many clients and which ones; for `kind: "inhouse"`, the business and its teams; sample data if `demo` or `sample: true`).
 3. **One question.** Ask their role. Then offer the three or four starting questions for that role from `references/prompts-by-role.md`, in the workspace's words.
 
 `teamRole` from `get_workspace` (owner, admin, member, viewer) says what the person may change, not their job, so still ask the role. For a viewer, offer only questions that read.
@@ -23,14 +23,17 @@ List every capability only when they ask for everything ("show me everything", "
 
 ## How to talk about the workspace
 
-- Say "agency" only when `get_workspace` says `agency: true`, or the person says they are one. Otherwise say "your team" or "your business".
-- **Exactly one client:** call it "your business" in conversation, never "client" or "your client". The tools still take its `clientId`; only the words change.
-- `callIt` in `get_workspace` says which of these fits.
+Read `kind` from `get_workspace` first. The owner chose it; the plan says nothing about it.
+
+- `kind: "agency"`: outbound run for clients. Say "your clients" and "client". Tools take a `clientId` from `list_clients`. A client's return never shows what the agency pays for Playbound.
+- `kind: "inhouse"`: one business. Say "your business", and "team" for a group of Plays; never "client". Tools need no `clientId`; pass `team` (from `get_workspace`) for one team, or nothing for every team. Reports are internal and open only for work emails at the company unless asked otherwise.
+- `kind: null`: not answered yet. Say "your business"; the app asks the owner at sign-in.
+- `words` and `callIt` in `get_workspace` carry the right words: use them.
 
 ## Start here
 
 1. **`get_next_call`** answers "what should I do next?": the one thing most worth doing now, where, and what else is waiting.
-2. Need a client id? `list_clients`.
+2. Need a client id? `list_clients` (only for `kind: "agency"`; in-house tools need none).
 3. Before building or changing a Play for a client, read `get_client_brief`.
 
 If the Playbound tools aren't connected, use the CLI instead: see `references/cli.md`.
