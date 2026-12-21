@@ -44,8 +44,8 @@ Every Play goes round the same loop: Set up, Build, Check, Run, Score, Review, C
 
 | Step | What the user is doing | Skill |
 | --- | --- | --- |
-| Check | About to run a Play or send messages | `pre-send` |
-| Score, Review, Call | Asking whether a Play works, why it is behind, whether to bench, scale or change it | `film-review` |
+| Check | About to run a Play or send messages, or testing with a Scrimmage | `pre-send` |
+| Score, Review, Call | Asking whether a Play works or why not, what the team decided, or how the playbook scores | `film-review` |
 | Report | Wants a client report, a monthly or weekly summary, or what Playbound's calls led to | `report` |
 | (any) | Writing to or calling one company | `account-prep` |
 
@@ -64,7 +64,7 @@ Every Play goes round the same loop: Set up, Build, Check, Run, Score, Review, C
 
 Ask before you:
 
-- record a call on a Play (`note_play_version` with `call` bench, scale or change);
+- record a call on a Play (`note_play_version` with `call`);
 - stamp a run (`check_list` with `stamp: "keep"`);
 - create a report with share links (`create_report`), set a Play's target (`set_play_target`), or add costs or events (`add_cost`, `log_event`);
 - do anything outside Playbound: send a message, launch or change a campaign, edit a Deepline, Clay or Cargo Play, add leads.
@@ -77,13 +77,14 @@ If a write tool is missing or a write comes back refused, say which of these it 
 
 | The answer says | What it means |
 | --- | --- |
-| "This key is read-only", or the write tools are missing | The connection can only read. Whoever connected it can reconnect and tick "Also let it make changes", or use a key that can make changes. |
+| "uses the Read only profile" (or another), or a tool is missing | An admin can allow more in Settings, Agents and connections. |
+| "This key is read-only" | Reconnect and tick "Also let it make changes", or use a key that can. |
 | "Viewers can't make changes" | The person's role is viewer. An owner or admin can change the role on the Team tab. |
-| "An owner turned off agent writes" | The kill switch is on. Only an owner can turn agent writes back on, in Settings. |
-| "You have access to some clients only" | The key or person is limited to some clients. |
+| "An owner turned off agent writes" | Only an owner can turn them back on, in Settings. |
+| "You have access to some clients only" | Limited to some clients. |
 | "This is a demo workspace" | Changes are blocked in the demo. |
 
-Any other failure: say what failed, in the tool's words, and stop. Don't fill the gap with a guess.
+Any other failure: say what failed, in the tool's words, and stop.
 
 ## Wording
 

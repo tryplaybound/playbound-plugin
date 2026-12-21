@@ -1,6 +1,6 @@
 ---
 name: report
-description: Use when the user wants a client results report, a weekly or monthly summary of a client's outbound, a share link for a client, or what Playbound's earlier calls led to. Builds the summary from one client's numbers and creates a report only when asked.
+description: Use when the user wants a client results report, a weekly or monthly summary of a client's outbound, a share link for a client, what Playbound's earlier calls led to, or whether Playbound is paying for itself. Builds the summary from one client's numbers and creates a report only when asked.
 ---
 
 # Report: what the Plays produced
@@ -15,10 +15,11 @@ A report is what the client sees (or, in-house, what leadership sees), so it has
 2. **Results:** `get_attribution` for the period: replies, meetings, pipeline, closed-won revenue, cost, cost per meeting and ROI by Play.
 3. **Spend:** `get_cost_summary` for the same period.
 4. **What Playbound changed:** `get_what_changed` lists each call (bench, scale or change a Play, a flagged list, a held run) and what happened in the window after. Label each call the way the app and the report page do (see "Labels for calls" below).
-5. **After the sale**, if data is on file: `get_retention`.
-6. **Write the summary:** meetings and meeting rate first, then pipeline, revenue, cost per meeting and ROI. Best Play, worst Play, and one change to make.
-7. **Share link, only when asked:** `create_report` freezes the report for the period and returns share links (executive, finance, operator). Creating one needs the person's yes. Give the links to the person; never send them anywhere yourself.
-8. **Offer What Playbound changed on the share link.** It is off by default. Before creating the report, ask whether to include it; only on a yes pass `includeChanged: true` (and `changedWindowDays` 14, 30, 60 or 90 if the person picked a window; 30 otherwise). Say that calls an owner or admin hid from reports are left out, and that the shared page never shows who made each call.
+5. **The playbook**, when there is one: `get_playbook_scorecard`. One or two lines: how many claims are working, fading, unproven or contradicted, and the one most worth changing. Leave out drafts.
+6. **After the sale**, if data is on file: `get_retention`.
+7. **Write the summary:** meetings and meeting rate first, then pipeline, revenue, cost per meeting and ROI. Best Play, worst Play, and one change to make.
+8. **Share link, only when asked:** `create_report` freezes the report for the period and returns share links (executive, finance, operator). Creating one needs the person's yes. Give the links to the person; never send them anywhere yourself.
+9. **Offer What Playbound changed on the share link.** It is off by default. Before creating the report, ask whether to include it; only on a yes pass `includeChanged: true` (and `changedWindowDays` 14, 30, 60 or 90 if the person picked a window; 30 otherwise). Say that calls an owner or admin hid from reports are left out, and that the shared page never shows who made each call.
 
 ## Labels for calls
 
@@ -30,6 +31,15 @@ Use the same words as the page, so the summary and the share link agree:
 - Keep the chance note with each call (`chanceNote`): when it begins "Early read", or says the gap could be chance or there is no held-back group, say so beside the verdict.
 - The kind of call in the page's words: Scaled it, Benched it, Changed it, List flagged, Run over budget.
 - Open the section with the count line: how many calls, then how many paid off, didn't, were too early to tell, and had no outcome data.
+
+## Playbound's return
+
+When the person asks what Playbound is worth, or whether it pays for itself, call `get_playbound_return` for the period: the value of the calls they acted on, against what they paid.
+
+- It counts only calls the team acted on. Give the lines behind the total (spend saved, revenue from scaling and the rest), not the total alone.
+- With no payment on file there is no multiple. Say so; don't work one out.
+- A small or zero return is the answer. Say it plainly, and say how many calls are still too early to tell.
+- For `kind: "agency"`, one client's return never shows what the workspace pays. Don't put the return in a client report unless the person asks for it.
 
 ## Rules for the numbers
 

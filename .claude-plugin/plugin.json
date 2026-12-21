@@ -1,7 +1,7 @@
 {
   "name": "playbound",
   "displayName": "Playbound",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "The referee for your outbound: checks a Play before it runs, keeps score to closed revenue, and says what to scale, what to bench and why. It never sends anything. Skills plus the hosted Playbound connector.",
   "author": {
     "name": "Playbound",
